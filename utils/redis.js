@@ -2,7 +2,16 @@ const Order = require("../models/order.model");
 const redis = require("redis");
 const client = redis.createClient();
 
-await client.connect();
+
+const InitializeRedis = async () => {
+  try {
+    await client.connect();
+    console.log("Connected to Redis successfully");
+  } catch (error) {
+    console.error("Error connecting to Redis:", error);
+  }
+}
+
 
 const scheduleCancellation = async (orderId) => {
   const executionTime = Date.now() + 15 * 60 * 1000; // 15 mins from now
@@ -19,5 +28,6 @@ const scheduleCancellation = async (orderId) => {
 };
 
 module.exports = {
+  InitializeRedis,
   scheduleCancellation,
 };
