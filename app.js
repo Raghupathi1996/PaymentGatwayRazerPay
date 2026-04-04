@@ -6,6 +6,7 @@ const path = require("path");
 const fs = require("fs");
 const mongoose = require("mongoose");
 const app = express();
+const { InitializeRedis } = require("./utils/redis");
 
 const port = process.env.PORT || 5000;
 const mongodbUri = process.env.MONGODB_URI || "mongodb://localhost:27017/payment-gateway";
@@ -50,6 +51,7 @@ app.get("/health", (req, res) => {
 // Start server listener
 const start = async() => {
   try {
+    await InitializeRedis();
     // await connectDB();
     app.listen(port, () => {
       console.log(`\n🚀 Server is running on http://localhost:${port}`);
